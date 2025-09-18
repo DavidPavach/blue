@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+body {
+  font-family: "EB Garamond", serif;
+  font-optical-sizing: auto;
+}
+
+.montserrat {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background: #000;
+  color: #ffffff;      /* text color */
+}
+
+::-moz-selection {
+  background: #000;
+  color: #ffffff;
+}
+
+@theme {
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1400px;
+}
+
+@theme inline {
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+}
+
+
+:root {
+
+  --background: oklch(1.000 0.000 90); /* #ffffff */
+  --foreground: oklch(0.2097 0.0000 0); /* rgba(26,26,26,.9) light black */
+
+  /* Brand colors */
+  --primary: #316a8c; /* pale blue */
+  --muted: oklch(0.8051 0.0000 0); /* #bdbdbd light grey */
+}
+
+@layer base {
+
+  body {
+    @apply bg-background text-foreground/80;
+    @apply text-xs md:text-sm xl:text-base
+  }
+}
